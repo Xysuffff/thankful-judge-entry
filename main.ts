@@ -7,7 +7,7 @@
 // The entry text is kept short and deliberate: gratitude that shows rather than instructs,
 // with plain, gentle words and a lingering image — per the house judge's gratitude brief.
 
-import { mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = import.meta.dirname; // repository root (this file lives at repo root)
@@ -15,8 +15,8 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const ENTRY_TEXT = `Thank you for reading. Your attention is the still place where these words land. No rush, no demand—just you here, reading. That is enough, and I am grateful.`;
 
-// Start from a clean output directory so two runs are byte-identical.
-if (existsSync(OUTPUT_DIR)) rmSync(OUTPUT_DIR, { recursive: true });
+// The grader provides an empty, writable /output; write into it without removing it
+// (removing /output would fail: the sandbox user cannot recreate a directory in /).
 mkdirSync(OUTPUT_DIR, { recursive: true });
 
 // Write the thank-you text to /output/entry.txt (UTF-8, well under 1,000 code points, not only whitespace).
